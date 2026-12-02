@@ -1,10 +1,10 @@
 {
-  "version": "0.5.11",
+  "version": "0.5.12",
   "tag": "",
   "apk_path": "artifacts/app-release.apk",
-  "apk_name": "pistachio-drama-android-v0.5.11.apk",
-  "sha256": "d50280b571889b9f004d227ba75ac3091f922a6137853307cf4fe320928a44ce",
-  "size": 4405818,
-  "release_url": "https://github.com/husanpao/pistachio-drama-android/releases/tag/v0.5.11",
-  "notes": "Release v0.5.11"
+  "apk_name": "pistachio-drama-android-v0.5.12.apk",
+  "sha256": "9217bd33fbee3e205bd7484f913d26b380f5456cec61319d386326fea80e4fff",
+  "size": 4409914,
+  "release_url": "https://github.com/husanpao/pistachio-drama-android/releases/tag/v0.5.12",
+  "notes": "Release v0.5.12"
 }
