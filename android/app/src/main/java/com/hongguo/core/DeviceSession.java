@@ -6,12 +6,19 @@ public final class DeviceSession {
     public final String installId;
     public final String cdid;
     public final String openudid;
+    public final String egdi;
 
     public DeviceSession(String deviceId, String installId, String cdid, String openudid) {
+        this(deviceId, installId, cdid, openudid, "");
+    }
+
+    public DeviceSession(String deviceId, String installId, String cdid,
+                         String openudid, String egdi) {
         this.deviceId = deviceId;
         this.installId = installId;
         this.cdid = cdid;
         this.openudid = openudid;
+        this.egdi = egdi == null ? "" : egdi;
     }
 
     public boolean valid() {

@@ -331,16 +331,34 @@ public final class HongguoApi {
     }
 
     private List<TrackInfo> playOfficialVideoTab(String vid) throws Exception {
-        ensureRegistered();
-        if (cdid == null || cdid.isEmpty()) {
-            registered = false;
-            ensureRegistered();
+        if (context == null) throw new IllegalStateException("缺少 Context，无法注册播放设备");
+        DeviceSession session = PlaybackSessionStore.load(context);
+        Exception lastError = null;
+        for (int attempt = 0; attempt < 2; attempt++) {
+            if (session == null) {
+                session = DeviceRegister.registerPlayback();
+                PlaybackSessionStore.save(context, session);
+            }
+            try {
+                List<TrackInfo> tracks = requestOfficialTab(session, vid);
+                if (!tracks.isEmpty()) return tracks;
+            } catch (Exception error) {
+                lastError = error;
+            }
+            PlaybackSessionStore.clear(context);
+            session = null;
         }
+        throw lastError == null
+                ? new IllegalStateException("official video_tab 没有可用清晰度")
+                : lastError;
+    }
+
+    private List<TrackInfo> requestOfficialTab(DeviceSession session, String vid) throws Exception {
         Map<String, String> values = new LinkedHashMap<>();
         values.put("device_platform", "android");
         values.put("os", "android");
         values.put("ssmix", "a");
-        values.put("cdid", cdid);
+        values.put("cdid", session.cdid);
         values.put("channel", "vivo_8662_64");
         values.put("aid", "8662");
         values.put("app_name", "novelread");
@@ -364,8 +382,11 @@ public final class HongguoApi {
         values.put("player_so_load", "1");
         values.put("is_android_pad_screen", "0");
         values.put("rom_version", "V417IR+release-keys");
-        values.put("iid", installId);
-        values.put("device_id", deviceId);
+        values.put("iid", session.installId);
+        values.put("device_id", session.deviceId);
+        if (session.egdi != null && !session.egdi.isEmpty()) {
+            values.put("klink_egdi", session.egdi);
+        }
         values.put("video_id", vid);
         values.put("video_id_type", "0");
         values.put("device_level", "1");
